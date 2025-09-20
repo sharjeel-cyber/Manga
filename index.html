@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Knights of the Triangle Chapter 60</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: url("background.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      max-width: 400px;
+      margin: auto;
+    }
+    .denied {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="content">
+    <!-- JS will update this -->
+  </div>
+
+  <script>
+    (function() {
+      let deviceToken = localStorage.getItem("device_token");
+      const content = document.getElementById("content");
+
+      if (!deviceToken) {
+        // First time visit → generate & save token
+        deviceToken = crypto.randomUUID();
+        localStorage.setItem("device_token", deviceToken);
+
+        content.innerHTML = `
+          <h2>Welcome! ✅</h2>
+          <p>This device is now locked to <strong>Knights of the Triangle Chapter 60</strong>.</p>
+        `;
+      } else {
+        // Check if already stored on this device
+        if (deviceToken) {
+          content.innerHTML = `
+            <h2>Access Granted ✅</h2>
+            <p>You are visiting <strong>Knights of the Triangle Chapter 60</strong> from the same device.</p>
+          `;
+        } else {
+          content.innerHTML = `
+            <h2 class="denied">Access Denied 🚫</h2>
+            <p>This page can only be viewed on the original device.</p>
+          `;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
